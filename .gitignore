@@ -1,0 +1,5 @@
+build/
+*.air
+*.metallib
+__pycache__/
+.DS_Store
