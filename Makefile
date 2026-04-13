@@ -2,9 +2,9 @@ METAL_DIR = metal
 HOST_DIR  = host
 BUILD_DIR = build
 
-.PHONY: all run run-reduce run-softmax run-topk clean
+.PHONY: all run run-reduce run-softmax run-topk run-sdpa clean
 
-all: $(BUILD_DIR)/vector_add $(BUILD_DIR)/reduce $(BUILD_DIR)/softmax $(BUILD_DIR)/topk
+all: $(BUILD_DIR)/vector_add $(BUILD_DIR)/reduce $(BUILD_DIR)/softmax $(BUILD_DIR)/topk $(BUILD_DIR)/sdpa
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
@@ -45,6 +45,14 @@ $(BUILD_DIR)/topk: $(HOST_DIR)/topk_host.swift $(METAL_DIR)/topk.metal | $(BUILD
 
 run-topk: $(BUILD_DIR)/topk
 	cd $(BUILD_DIR) && ./topk
+
+# ── SDPA (compiles .metal from source at runtime) ────────────────────────────
+$(BUILD_DIR)/sdpa: $(HOST_DIR)/sdpa_host.swift $(METAL_DIR)/sdpa.metal | $(BUILD_DIR)
+	swiftc -O $(HOST_DIR)/sdpa_host.swift -o $@
+	cp $(METAL_DIR)/sdpa.metal $(BUILD_DIR)/
+
+run-sdpa: $(BUILD_DIR)/sdpa
+	cd $(BUILD_DIR) && ./sdpa
 
 clean:
 	rm -rf $(BUILD_DIR)
