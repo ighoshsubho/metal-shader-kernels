@@ -1,5 +1,19 @@
+# Build artifacts
 build/
-*.air
 *.metallib
+*.air
+*.o
+*.dSYM/
+qwen_run
+bonsai_run*
+
+# Exported weights
+*.bin
+
+# Python
 __pycache__/
+*.pyc
+.venv/
+
+# OS
 .DS_Store
